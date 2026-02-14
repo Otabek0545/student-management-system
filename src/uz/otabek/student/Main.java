@@ -93,8 +93,12 @@ public class Main {
         System.out.print("Yo'nalish: ");
         String major = scanner.nextLine();
 
-        Student student = new Student(name, id, gpa, major);
-        manager.addStudent(student);
+        try {
+            Student student = new Student(name, id, gpa, major);
+            manager.addStudent(student);
+        } catch (IllegalArgumentException e) {
+            System.out.println("Xatolik: " + e.getMessage());
+        }
     }
 
     private static void findByIdMenu() {
